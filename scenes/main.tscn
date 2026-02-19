@@ -101,6 +101,10 @@ outline_color = Color(1, 0.42745098, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="LabelSettings" id="LabelSettings_o6xl0"]
+font_size = 55
+font_color = Color(0, 0, 0, 1)
+
 [node name="main" type="Node2D" unique_id=1429440386]
 
 [node name="bg" type="Node2D" parent="." unique_id=474655483]
@@ -199,6 +203,7 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="chooseScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1425009642]
+visible = false
 
 [node name="ships" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=506569310]
 
@@ -355,5 +360,52 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="inGameScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1419252489]
+visible = false
+
+[node name="buttonMute" type="Node2D" parent="ui/CanvasLayer/inGameScreen" unique_id=182376969]
+position = Vector2(-196, -812)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/inGameScreen/buttonMute" unique_id=1342576992]
+modulate = Color(1, 1, 1, 0.19607843)
+self_modulate = Color(1, 1, 1, 0.28627452)
+texture_filter = 1
+offset_left = 237.25
+offset_top = 855.0
+offset_right = 307.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="LabelOn" type="Label" parent="ui/CanvasLayer/inGameScreen/buttonMute" unique_id=1389872264]
+offset_left = 244.0
+offset_top = 845.0
+offset_right = 301.0
+offset_bottom = 921.0
+text = "x"
+label_settings = SubResource("LabelSettings_o6xl0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Labeloff" type="Label" parent="ui/CanvasLayer/inGameScreen/buttonMute" unique_id=1130051258]
+visible = false
+offset_left = 244.0
+offset_top = 845.0
+offset_right = 301.0
+offset_bottom = 921.0
+text = "o"
+label_settings = SubResource("LabelSettings_o6xl0")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMute" type="Button" parent="ui/CanvasLayer/inGameScreen/buttonMute" unique_id=1663418346]
+offset_left = 246.0
+offset_top = 860.0
+offset_right = 299.0
+offset_bottom = 919.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="gameOverScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1653805294]

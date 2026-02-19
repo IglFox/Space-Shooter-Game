@@ -5,6 +5,8 @@
 [ext_resource type="FontFile" uid="uid://b4sw3jrj1jll8" path="res://art/kenney_space-shooter-redux/Bonus/kenvector_future.ttf" id="3_sugp2"]
 [ext_resource type="Texture2D" uid="uid://d06uib57ihddp" path="res://art/kenney_space-shooter-redux/PNG/playerShip2_blue.png" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b5eb6iahvhjbt" path="res://art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://dnwfsn4eeklk0" path="res://art/kenney_space-shooter-redux/PNG/playerShip1_blue.png" id="6_tefeu"]
+[ext_resource type="Texture2D" uid="uid://cs226trdmvvv1" path="res://art/kenney_space-shooter-redux/PNG/playerShip3_blue.png" id="7_o6xl0"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -147,6 +149,7 @@ shape = SubResource("RectangleShape2D_0wfyh")
 [node name="CanvasLayer" type="CanvasLayer" parent="ui" unique_id=433375639]
 
 [node name="startScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1844914115]
+visible = false
 
 [node name="Label" type="Label" parent="ui/CanvasLayer/startScreen" unique_id=343711717]
 offset_right = 724.0
@@ -196,6 +199,160 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="chooseScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1425009642]
+
+[node name="ships" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=506569310]
+
+[node name="shipOne" type="Sprite2D" parent="ui/CanvasLayer/chooseScreen/ships" unique_id=1752554056]
+texture_filter = 1
+position = Vector2(362, 666)
+scale = Vector2(2, 2)
+texture = ExtResource("4_jyhfs")
+
+[node name="shipTwo" type="Sprite2D" parent="ui/CanvasLayer/chooseScreen/ships" unique_id=321018443]
+visible = false
+texture_filter = 1
+position = Vector2(362, 666)
+scale = Vector2(2, 2)
+texture = ExtResource("6_tefeu")
+
+[node name="shipThree" type="Sprite2D" parent="ui/CanvasLayer/chooseScreen/ships" unique_id=1848575549]
+visible = false
+texture_filter = 1
+position = Vector2(362, 666)
+scale = Vector2(2, 2)
+texture = ExtResource("7_o6xl0")
+
+[node name="buttonChoose" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=1814891430]
+position = Vector2(0, 164)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/chooseScreen/buttonChoose" unique_id=1124808126]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 509.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/chooseScreen/buttonChoose" unique_id=738044217]
+offset_left = 216.0
+offset_top = 836.0
+offset_right = 506.0
+offset_bottom = 920.0
+text = "Choose"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonChoose" type="Button" parent="ui/CanvasLayer/chooseScreen/buttonChoose" unique_id=1293975007]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 505.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="buttonShipOne" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=918949595]
+position = Vector2(-173, -9)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/chooseScreen/buttonShipOne" unique_id=1454057614]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 366.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/chooseScreen/buttonShipOne" unique_id=1754854186]
+offset_left = 216.0
+offset_top = 836.0
+offset_right = 364.0
+offset_bottom = 920.0
+text = "Ace"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonShipOne" type="Button" parent="ui/CanvasLayer/chooseScreen/buttonShipOne" unique_id=618839381]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 360.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="buttonShipTwo" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=1940383121]
+position = Vector2(75, -9)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/chooseScreen/buttonShipTwo" unique_id=881657078]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 366.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/chooseScreen/buttonShipTwo" unique_id=1723657899]
+offset_left = 220.0
+offset_top = 836.0
+offset_right = 365.0
+offset_bottom = 920.0
+text = "Tank"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonShipTwo" type="Button" parent="ui/CanvasLayer/chooseScreen/buttonShipTwo" unique_id=671103346]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 360.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="buttonShipThree" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=833993634]
+position = Vector2(309, -9)
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/chooseScreen/buttonShipThree" unique_id=1847207307]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 366.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/chooseScreen/buttonShipThree" unique_id=1308074003]
+offset_left = 220.0
+offset_top = 836.0
+offset_right = 364.0
+offset_bottom = 920.0
+text = "zap"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonShipThree" type="Button" parent="ui/CanvasLayer/chooseScreen/buttonShipThree" unique_id=521761815]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 363.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="inGameScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1419252489]
 

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://ccqqnq3i6apxb" path="res://scripts/bg.gd" id="1_0wfyh"]
 [ext_resource type="Texture2D" uid="uid://bxqt8goone38o" path="res://art/kenney_space-shooter-redux/Backgrounds/darkPurple.png" id="1_o5qli"]
+[ext_resource type="FontFile" uid="uid://b4sw3jrj1jll8" path="res://art/kenney_space-shooter-redux/Bonus/kenvector_future.ttf" id="3_sugp2"]
+[ext_resource type="Texture2D" uid="uid://d06uib57ihddp" path="res://art/kenney_space-shooter-redux/PNG/playerShip2_blue.png" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://b5eb6iahvhjbt" path="res://art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_tbgi4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -80,6 +83,22 @@ size = Vector2(52, 1441)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wfyh"]
 size = Vector2(232.53009, 88)
 
+[sub_resource type="LabelSettings" id="LabelSettings_jyhfs"]
+font = ExtResource("3_sugp2")
+font_size = 60
+outline_size = 20
+outline_color = Color(0.48235294, 0.59607846, 1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tbgi4"]
+font = ExtResource("3_sugp2")
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+outline_size = 10
+outline_color = Color(1, 0.42745098, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
 [node name="main" type="Node2D" unique_id=1429440386]
 
 [node name="bg" type="Node2D" parent="." unique_id=474655483]
@@ -122,3 +141,62 @@ shape = SubResource("RectangleShape2D_0wfyh")
 position = Vector2(362, 1324.9999)
 scale = Vector2(3.3200004, 1)
 shape = SubResource("RectangleShape2D_0wfyh")
+
+[node name="ui" type="Node2D" parent="." unique_id=1896983192]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="ui" unique_id=433375639]
+
+[node name="startScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1844914115]
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/startScreen" unique_id=343711717]
+offset_right = 724.0
+offset_bottom = 549.0
+text = "Space Shooter Game"
+label_settings = SubResource("LabelSettings_jyhfs")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="ui/CanvasLayer/startScreen" unique_id=684287399]
+texture_filter = 1
+position = Vector2(362, 666)
+scale = Vector2(2, 2)
+texture = ExtResource("4_jyhfs")
+
+[node name="buttonPlay" type="Node2D" parent="ui/CanvasLayer/startScreen" unique_id=764929071]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/startScreen/buttonPlay" unique_id=1344656140]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 509.0
+offset_bottom = 924.0
+texture = ExtResource("5_tbgi4")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/startScreen/buttonPlay" unique_id=30678673]
+offset_left = 216.0
+offset_top = 836.0
+offset_right = 506.0
+offset_bottom = 920.0
+text = "Play"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonPlay" type="Button" parent="ui/CanvasLayer/startScreen/buttonPlay" unique_id=908869334]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 505.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="chooseScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1425009642]
+
+[node name="inGameScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1419252489]
+
+[node name="gameOverScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1653805294]

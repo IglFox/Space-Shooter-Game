@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://b5eb6iahvhjbt" path="res://art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dnwfsn4eeklk0" path="res://art/kenney_space-shooter-redux/PNG/playerShip1_blue.png" id="6_tefeu"]
 [ext_resource type="Texture2D" uid="uid://cs226trdmvvv1" path="res://art/kenney_space-shooter-redux/PNG/playerShip3_blue.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://dlkyps7ddh306" path="res://art/kenney_ui-pack/PNG/Red/Default/button_rectangle_border.png" id="8_tipki"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -96,7 +97,7 @@ font = ExtResource("3_sugp2")
 font_size = 40
 font_color = Color(0, 0, 0, 1)
 outline_size = 10
-outline_color = Color(1, 0.42745098, 1, 1)
+outline_color = Color(0.87058824, 0.2784314, 0.31764707, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tbgi4"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -104,6 +105,12 @@ bg_color = Color(0.6, 0.6, 0.6, 0)
 [sub_resource type="LabelSettings" id="LabelSettings_o6xl0"]
 font_size = 55
 font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tipki"]
+font = ExtResource("3_sugp2")
+font_size = 60
+outline_size = 20
+outline_color = Color(0.6556837, 0.32674554, 0.18141389, 1)
 
 [node name="main" type="Node2D" unique_id=1429440386]
 
@@ -409,3 +416,45 @@ theme_type_variation = &"FlatButton"
 theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
 
 [node name="gameOverScreen" type="Node2D" parent="ui/CanvasLayer" unique_id=1653805294]
+
+[node name="buttonMenu" type="Node2D" parent="ui/CanvasLayer/gameOverScreen" unique_id=1966691259]
+
+[node name="NinePatchRect" type="NinePatchRect" parent="ui/CanvasLayer/gameOverScreen/buttonMenu" unique_id=958380036]
+texture_filter = 1
+offset_left = 214.0
+offset_top = 832.0
+offset_right = 509.0
+offset_bottom = 924.0
+texture = ExtResource("8_tipki")
+patch_margin_left = 5
+patch_margin_top = 5
+patch_margin_right = 5
+patch_margin_bottom = 5
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/gameOverScreen/buttonMenu" unique_id=1694673113]
+offset_left = 216.0
+offset_top = 836.0
+offset_right = 506.0
+offset_bottom = 920.0
+text = "menu"
+label_settings = SubResource("LabelSettings_tbgi4")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonMenu" type="Button" parent="ui/CanvasLayer/gameOverScreen/buttonMenu" unique_id=1972526440]
+offset_left = 217.0
+offset_top = 835.0
+offset_right = 505.0
+offset_bottom = 922.0
+theme_type_variation = &"FlatButton"
+theme_override_styles/focus = SubResource("StyleBoxFlat_tbgi4")
+
+[node name="Label" type="Label" parent="ui/CanvasLayer/gameOverScreen" unique_id=808895086]
+offset_top = -2.0
+offset_right = 724.0
+offset_bottom = 547.0
+text = "Game over !"
+label_settings = SubResource("LabelSettings_tipki")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

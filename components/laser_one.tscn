@@ -9,6 +9,7 @@ height = 38.0
 
 [node name="LaserOne" type="CharacterBody2D" unique_id=1021567508]
 script = ExtResource("1_5xh0e")
+laser = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2003138900]
 texture_filter = 1
@@ -30,3 +31,5 @@ rotation = -0.5235988
 [node name="Timer" type="Timer" parent="." unique_id=433097601]
 wait_time = 3.0
 autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

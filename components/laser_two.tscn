@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://od6j3svb014s" path="res://scripts/laser.gd" id="1_5dgxe"]
 [ext_resource type="Texture2D" uid="uid://d223my22gnwcr" path="res://art/kenney_space-shooter-redux/PNG/Lasers/laserBlue05.png" id="2_asqem"]
+[ext_resource type="PackedScene" uid="uid://baslj6slx7jrl" path="res://components/laser_one.tscn" id="2_ocflt"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xh0e"]
 radius = 5.0
 height = 38.0
 
-[node name="LaserOne" type="CharacterBody2D" unique_id=1021567508]
+[node name="LaserTwo" type="CharacterBody2D" unique_id=1021567508]
 script = ExtResource("1_5dgxe")
+laser_type = 2
+laser = ExtResource("2_ocflt")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2003138900]
 texture_filter = 1
@@ -30,3 +33,5 @@ rotation = -0.5235988
 [node name="Timer" type="Timer" parent="." unique_id=433097601]
 wait_time = 3.0
 autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

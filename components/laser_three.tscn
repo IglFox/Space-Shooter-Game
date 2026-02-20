@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://chri4xacrapns"]
+
+[ext_resource type="Script" uid="uid://od6j3svb014s" path="res://scripts/laser.gd" id="1_i2fx6"]
+[ext_resource type="Texture2D" uid="uid://d223my22gnwcr" path="res://art/kenney_space-shooter-redux/PNG/Lasers/laserBlue05.png" id="2_yppnr"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_5xh0e"]
+radius = 5.0
+height = 1880.0
+
+[node name="LaserThree" type="CharacterBody2D" unique_id=1021567508]
+script = ExtResource("1_i2fx6")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2003138900]
+texture_filter = 1
+position = Vector2(0, 17)
+texture = ExtResource("2_yppnr")
+region_enabled = true
+region_rect = Rect2(0.5, 6.3, 8, 22)
+
+[node name="Sprite2D2" type="Sprite2D" parent="Sprite2D" unique_id=2146575873]
+texture_filter = 1
+position = Vector2(0, -815.5625)
+scale = Vector2(1, 66.115)
+texture = ExtResource("2_yppnr")
+region_enabled = true
+region_rect = Rect2(0.5, 6.3, 8, 25)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1662391853 groups=["laser"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=74774925]
+position = Vector2(0, -924)
+shape = SubResource("CapsuleShape2D_5xh0e")
+
+[node name="rPoint" type="Node2D" parent="." unique_id=227124164]
+position = Vector2(31, 0)
+rotation = 0.5235988
+
+[node name="lPoint" type="Node2D" parent="." unique_id=515078758]
+position = Vector2(-31, 0)
+rotation = -0.5235988
+
+[node name="Timer" type="Timer" parent="." unique_id=433097601]
+wait_time = 3.0
+autostart = true

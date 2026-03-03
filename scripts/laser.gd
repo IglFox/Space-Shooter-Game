@@ -1,6 +1,6 @@
 extends CharacterBody2D
 
-@export var speed = 900.0
+@export var speed = 600.0
 @export var laser_type = 1
 @export var laser: PackedScene
 
@@ -13,10 +13,10 @@ func _process(delta: float) -> void:
 		return
 	
 	if laser_type == 1:
-		velocity = Vector2(x_direction, y_direction) * speed * delta
+		velocity = Vector2(x_direction, y_direction) * speed
 		move_and_slide()
 	if laser_type == 2:
-		velocity = Vector2(x_direction, y_direction) * speed * delta
+		velocity = Vector2(x_direction, y_direction) * speed
 		move_and_slide()
 		if shot == false:
 			spawn_two_extra_laser()

@@ -7,8 +7,12 @@
 [ext_resource type="Texture2D" uid="uid://d06uib57ihddp" path="res://art/kenney_space-shooter-redux/PNG/playerShip2_blue.png" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://b5eb6iahvhjbt" path="res://art/kenney_ui-pack/PNG/Blue/Default/button_rectangle_border.png" id="5_tbgi4"]
 [ext_resource type="Texture2D" uid="uid://dnwfsn4eeklk0" path="res://art/kenney_space-shooter-redux/PNG/playerShip1_blue.png" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://bqcoptrwsnnyr" path="res://scripts/shipUI.gd" id="7_choun"]
 [ext_resource type="Texture2D" uid="uid://cs226trdmvvv1" path="res://art/kenney_space-shooter-redux/PNG/playerShip3_blue.png" id="7_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://dlkyps7ddh306" path="res://art/kenney_ui-pack/PNG/Red/Default/button_rectangle_border.png" id="8_tipki"]
+[ext_resource type="PackedScene" uid="uid://baslj6slx7jrl" path="res://components/laser_one.tscn" id="8_trceg"]
+[ext_resource type="PackedScene" uid="uid://dkn76vc1w8bkg" path="res://components/laser_two.tscn" id="10_a8y0u"]
+[ext_resource type="PackedScene" uid="uid://chri4xacrapns" path="res://components/laser_three.tscn" id="12_jkv2x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -226,6 +230,15 @@ texture_filter = 1
 position = Vector2(362, 666)
 scale = Vector2(2, 2)
 texture = ExtResource("4_jyhfs")
+script = ExtResource("7_choun")
+laser = ExtResource("8_trceg")
+
+[node name="point" type="Node2D" parent="ui/CanvasLayer/chooseScreen/ships/shipOne" unique_id=2037740879]
+position = Vector2(0, -48.5)
+
+[node name="Timer" type="Timer" parent="ui/CanvasLayer/chooseScreen/ships/shipOne" unique_id=631147711]
+wait_time = 0.6
+autostart = true
 
 [node name="shipTwo" type="Sprite2D" parent="ui/CanvasLayer/chooseScreen/ships" unique_id=321018443]
 visible = false
@@ -233,6 +246,15 @@ texture_filter = 1
 position = Vector2(362, 666)
 scale = Vector2(2, 2)
 texture = ExtResource("6_tefeu")
+script = ExtResource("7_choun")
+laser = ExtResource("10_a8y0u")
+
+[node name="point" type="Node2D" parent="ui/CanvasLayer/chooseScreen/ships/shipTwo" unique_id=835855270]
+position = Vector2(0, -50)
+
+[node name="Timer" type="Timer" parent="ui/CanvasLayer/chooseScreen/ships/shipTwo" unique_id=1087585228]
+wait_time = 1.2
+autostart = true
 
 [node name="shipThree" type="Sprite2D" parent="ui/CanvasLayer/chooseScreen/ships" unique_id=1848575549]
 visible = false
@@ -240,6 +262,15 @@ texture_filter = 1
 position = Vector2(362, 666)
 scale = Vector2(2, 2)
 texture = ExtResource("7_o6xl0")
+script = ExtResource("7_choun")
+laser = ExtResource("12_jkv2x")
+
+[node name="point" type="Node2D" parent="ui/CanvasLayer/chooseScreen/ships/shipThree" unique_id=166779777]
+position = Vector2(0, -59.5)
+
+[node name="Timer" type="Timer" parent="ui/CanvasLayer/chooseScreen/ships/shipThree" unique_id=731761828]
+wait_time = 1.5999999999999999
+autostart = true
 
 [node name="buttonChoose" type="Node2D" parent="ui/CanvasLayer/chooseScreen" unique_id=1814891430]
 position = Vector2(0, 164)
@@ -487,6 +518,9 @@ vertical_alignment = 1
 autowrap_mode = 2
 
 [connection signal="pressed" from="ui/CanvasLayer/startScreen/buttonPlay/ButtonPlay" to="ui" method="_on_button_play_pressed"]
+[connection signal="timeout" from="ui/CanvasLayer/chooseScreen/ships/shipOne/Timer" to="ui/CanvasLayer/chooseScreen/ships/shipOne" method="_on_timer_timeout"]
+[connection signal="timeout" from="ui/CanvasLayer/chooseScreen/ships/shipTwo/Timer" to="ui/CanvasLayer/chooseScreen/ships/shipTwo" method="_on_timer_timeout"]
+[connection signal="timeout" from="ui/CanvasLayer/chooseScreen/ships/shipThree/Timer" to="ui/CanvasLayer/chooseScreen/ships/shipThree" method="_on_timer_timeout"]
 [connection signal="pressed" from="ui/CanvasLayer/chooseScreen/buttonChoose/ButtonChoose" to="ui" method="_on_button_choose_pressed"]
 [connection signal="pressed" from="ui/CanvasLayer/chooseScreen/buttonShipOne/ButtonShipOne" to="ui" method="_on_button_ship_one_pressed"]
 [connection signal="pressed" from="ui/CanvasLayer/chooseScreen/buttonShipTwo/ButtonShipTwo" to="ui" method="_on_button_ship_two_pressed"]

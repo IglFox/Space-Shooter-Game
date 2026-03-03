@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" uid="uid://baslj6slx7jrl" path="res://components/laser_one.tscn" id="8_trceg"]
 [ext_resource type="PackedScene" uid="uid://dkn76vc1w8bkg" path="res://components/laser_two.tscn" id="10_a8y0u"]
 [ext_resource type="PackedScene" uid="uid://chri4xacrapns" path="res://components/laser_three.tscn" id="12_jkv2x"]
+[ext_resource type="PackedScene" uid="uid://bfp5ijpq3lygc" path="res://components/player.tscn" id="14_a8y0u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0wfyh"]
 texture = ExtResource("1_o5qli")
@@ -137,6 +138,7 @@ tile_set = SubResource("TileSet_sugp2")
 
 [node name="space2" type="Node2D" parent="bg" unique_id=1286241623]
 position = Vector2(0, -1269)
+scale = Vector2(1, 1.5199994)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="bg/space2" unique_id=1971871809]
 position = Vector2(-21, 0)
@@ -516,6 +518,10 @@ label_settings = SubResource("LabelSettings_85g3d")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="player" parent="." unique_id=1437282862 instance=ExtResource("14_a8y0u")]
+position = Vector2(362, 1047)
+stopping_distance = 30.0
 
 [connection signal="pressed" from="ui/CanvasLayer/startScreen/buttonPlay/ButtonPlay" to="ui" method="_on_button_play_pressed"]
 [connection signal="timeout" from="ui/CanvasLayer/chooseScreen/ships/shipOne/Timer" to="ui/CanvasLayer/chooseScreen/ships/shipOne" method="_on_timer_timeout"]
